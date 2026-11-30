@@ -13,6 +13,7 @@ interface ApiUser {
   email: string
   phone: string | null
   status: string
+  identity_verified_at?: string | null
   pernum: string | null
   roles?: string[]
   permissions?: string[]
@@ -28,6 +29,7 @@ export interface AuthUser {
   role: UserRole
   permissions: string[]
   status: string
+  identityVerified: boolean
   personType: 'natural' | 'legal' | null
 }
 
@@ -64,6 +66,7 @@ function toAuthUser(api: ApiUser): AuthUser {
     role: primaryRole(api.kind, api.roles ?? []),
     permissions: api.permissions ?? [],
     status: api.status,
+    identityVerified: api.kind === 'staff' || Boolean(api.identity_verified_at),
     personType: api.person_type,
   }
 }

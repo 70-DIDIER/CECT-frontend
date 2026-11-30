@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { BadgeCheck, Boxes, Coins, LayoutDashboard, LineChart, ScanLine, Store, UserRound } from 'lucide-react'
+import { BadgeCheck, Boxes, Coins, LayoutDashboard, LineChart, ScanLine, ShieldCheck, Store, UserRound } from 'lucide-react'
 import { useAuth } from '@/app/AuthContext'
 import { isAdminRole } from '@/lib/roles'
 import { AppShell, type NavSection } from './AppShell'
@@ -25,7 +25,10 @@ const SECTIONS: NavSection[] = [
   },
   {
     title: 'Compte',
-    items: [{ label: 'Profil et sécurité', icon: UserRound, to: '/espace/profil' }],
+    items: [
+      { label: 'Vérification d’identité', icon: ShieldCheck, to: '/espace/verification' },
+      { label: 'Profil et sécurité', icon: UserRound, to: '/espace/profil' },
+    ],
   },
 ]
 
@@ -38,6 +41,7 @@ const TITLES: Record<string, string> = {
   '/espace/payer': 'Payer un marchand',
   '/espace/vendre': 'Vendre mes YEM',
   '/espace/marchand': 'Espace marchand',
+  '/espace/verification': 'Vérification d’identité',
   '/espace/profil': 'Profil et sécurité',
   '/espace/adhesion': 'Adhésion',
   '/espace/kyc': 'Vérification KYC',

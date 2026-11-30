@@ -15,6 +15,7 @@ import { formatBps, formatDateMedium, formatXof, formatYem } from '@/lib/format'
 import { authErrorMessage } from '@/features/auth/errors'
 import { AmountBreakdown, MethodPicker, PaymentCheckout } from '@/features/payments/PaymentCheckout'
 import { type PaymentAttempt } from '@/features/payments/types'
+import { IdentityRequiredBanner } from '@/features/identity/IdentityRequiredBanner'
 import { FAMILIES, packFacts, type PackPlan, type SubscribeResult, type UserPack } from '@/features/packs/types'
 
 type Step = { name: 'method' } | { name: 'checkout'; result: SubscribeResult } | { name: 'done'; pack: UserPack }
@@ -412,6 +413,8 @@ export default function PacksCatalogPage() {
           />
         }
       />
+
+      <IdentityRequiredBanner />
 
       {tab === 'mine' && (
         <div className="space-y-6">

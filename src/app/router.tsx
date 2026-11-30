@@ -27,6 +27,7 @@ const PacksCatalogPage = lazy(() => import('@/pages/member/PacksCatalogPage'))
 const PayMerchantPage  = lazy(() => import('@/pages/member/PayMerchantPage'))
 const SellYemPage      = lazy(() => import('@/pages/member/SellYemPage'))
 const MerchantPage     = lazy(() => import('@/pages/member/MerchantPage'))
+const IdentityVerificationPage = lazy(() => import('@/pages/member/IdentityVerificationPage'))
 const NotFoundPage     = lazy(() => import('@/pages/NotFoundPage'))
 
 // Admin pages
@@ -98,6 +99,7 @@ const router = createBrowserRouter([
       { path: 'payer', element: <S><PayMerchantPage /></S> },
       { path: 'vendre', element: <S><SellYemPage /></S> },
       { path: 'marchand', element: <S><MerchantPage /></S> },
+      { path: 'verification', element: <S><IdentityVerificationPage /></S> },
     ],
   },
 

@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { btnLime, btnOnDark, btnOutline } from '@/components/ui/buttons'
 import { useMemberDashboard } from '@/data/useMemberDashboard'
 import type { MemberDashboardData } from '@/data/memberDashboard'
+import { IdentityRequiredBanner } from '@/features/identity/IdentityRequiredBanner'
 import { formatDateMedium, formatYem } from '@/lib/format'
 
 function amountParts(quantity: string): { value: string; unit: string } {
@@ -250,6 +251,8 @@ export default function HomePage() {
       </Helmet>
 
       <PageHeader title={firstName ? `Bonjour, ${firstName}` : 'Bonjour'} description="Votre solde, vos opérations en cours et vos derniers mouvements." />
+
+      <IdentityRequiredBanner />
 
       {query.isPending && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]" aria-busy>

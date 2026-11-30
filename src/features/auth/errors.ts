@@ -21,7 +21,8 @@ export function authErrorMessage(error: unknown): string {
     case 'NETWORK_ERROR':
       return error.message
     default:
-      return error.correlationId ? `Une erreur est survenue (réf. ${error.correlationId}).` : 'Une erreur est survenue. Réessayez.'
+      if (error.status > 0 && error.code !== 'INTERNAL_ERROR' && !error.code.startsWith('HTTP_5') && error.message) return error.message
+      return error.correlationId ?`Une erreur est survenue (réf. ${error.correlationId}).` : 'Une erreur est survenue. Réessayez.'
   }
 }
 
